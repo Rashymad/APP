@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&family=Poppins:wght@600;700&display=swap');
+
+/* Custom styles will go here */
+
+.cta-glow {
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px #FF6F61, 0 0 10px #FF6F61, 0 0 15px #FF6F61;
+  }
+  to {
+    box-shadow: 0 0 20px #FF6F61, 0 0 30px #FF6F61, 0 0 40px #FF6F61;
+  }
+}
+
+.has-scroll-smooth {
+  overflow: hidden;
+}
+
+/* Swiper custom styles */
+.swiper-button-next, .swiper-button-prev {
+    color: #007BFF !important; /* Electric Blue */
+}
+
+.swiper-pagination-bullet-active {
+    background: #007BFF !important; /* Electric Blue */
+}
+
+/* Marquee styles */
+.marquee {
+    width: 100%;
+    overflow: hidden;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+}
+
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Page Transition */
+body {
+    transition: opacity 0.5s ease-in-out;
+}
+body.fade-out {
+    opacity: 0;
+}
+
+/* Dark mode swiper styles */
+.dark .swiper-button-next, .dark .swiper-button-prev {
+    color: #A78BFA !important; /* A lighter purple for dark mode */
+}
+
+.dark .swiper-pagination-bullet-active {
+    background: #A78BFA !important; /* A lighter purple for dark mode */
+}

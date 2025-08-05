@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" :class="{'dark': darkMode}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about Novara Africa's mission, vision, and the diverse team of creatives and technologists dedicated to empowering Africa's digital future.">
+    <meta name="keywords" content="about us, novara africa, mission, vision, team, african creatives">
+    <title>About Us - Novara Africa</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-cool-gray font-inter text-charcoal dark:bg-dark-bg dark:text-dark-text" data-scroll-container x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))">
+    <header x-data="{ open: false, servicesOpen: false, scrolled: false }"
+            @scroll.window="scrolled = (window.pageYOffset > 50) ? true : false"
+            class="z-50 transition-colors duration-300"
+            :class="{ 'bg-white dark:bg-dark-card shadow-md': scrolled, 'bg-transparent': !scrolled }">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-electric-blue font-poppins">
+                <a href="index.html">NOVARA</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Home</a>
+                <a href="about.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">About</a>
+                <div class="relative" @mouseenter="servicesOpen = true" @mouseleave="servicesOpen = false">
+                    <button class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors flex items-center">
+                        Services
+                        <svg class="w-4 h-4 ml-1 transform transition-transform duration-200" :class="{'rotate-180': servicesOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div x-show="servicesOpen"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 transform -translate-y-2"
+                         x-transition:enter-end="opacity-100 transform translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 transform translate-y-0"
+                         x-transition:leave-end="opacity-0 transform -translate-y-2"
+                         class="absolute mt-2 w-48 bg-white dark:bg-dark-card rounded-md shadow-lg py-2 z-20">
+                        <a href="services.html#branding" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Branding</a>
+                        <a href="services.html#web-dev" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Web/App Development</a>
+                        <a href="services.html#biz-support" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Business Support</a>
+                        <a href="academy.html" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Novara Academy</a>
+                    </div>
+                </div>
+                <a href="portfolio.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Portfolio</a>
+                <a href="contact.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center">
+                <a href="contact.html" class="hidden md:block bg-bright-coral text-white font-montserrat uppercase px-6 py-2 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cta-glow">
+                    Start Your Project
+                </a>
+                <!-- Dark Mode Toggle -->
+                <button @click="darkMode = !darkMode" class="ml-4" aria-label="Toggle dark mode">
+                    <svg x-show="!darkMode" class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg x-show="darkMode" class="w-6 h-6 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+            <div class="md:hidden">
+                <button @click="open = !open" aria-label="Open menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div x-show="open" class="md:hidden bg-white dark:bg-dark-card"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0">
+            <a href="index.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Home</a>
+            <a href="about.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">About</a>
+            <a href="services.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Services</a>
+            <a href="portfolio.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Portfolio</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Contact</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm bg-bright-coral text-white text-center font-montserrat uppercase rounded-full m-4 cta-glow">Start Your Project</a>
+        </div>
+    </header>
+    <main>
+        <!-- About Hero -->
+        <section id="about-hero" class="relative bg-vibrant-purple py-20 text-white" data-scroll-section>
+            <div class="absolute inset-0 bg-black opacity-25" style="background-image: url('assets/images/hero-pattern.png'); background-size: cover; background-position: center; mix-blend-mode: multiply;"></div>
+            <div class="container mx-auto px-6 text-center relative z-10" data-scroll data-scroll-speed="2">
+                <h1 class="text-5xl md:text-7xl font-bold font-poppins mb-4 reveal-up">We Are Novara Africa</h1>
+                <p class="text-lg md:text-xl font-light max-w-3xl mx-auto reveal-up">A collective of creative minds, tech enthusiasts, and business strategists passionate about building a brighter future for Africa.</p>
+            </div>
+        </section>
+
+        <!-- Mission, Vision, Values Section -->
+        <section id="mission-vision" class="py-20 bg-white dark:bg-dark-bg" data-scroll-section>
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    <!-- Mission -->
+                    <div class="text-center md:text-left reveal-up">
+                        <img src="assets/images/mission-icon.svg" alt="Mission Icon" class="h-16 w-16 mx-auto md:mx-0 mb-4">
+                        <h2 class="text-4xl font-bold font-poppins text-charcoal dark:text-dark-text mb-4">Our Mission</h2>
+                        <p class="text-charcoal dark:text-dark-text">To empower African entrepreneurs, startups, and young professionals by providing them with the creative, technological, and educational resources they need to build iconic, globally competitive brands.</p>
+                    </div>
+                    <!-- Vision -->
+                    <div class="text-center md:text-left reveal-up">
+                        <img src="assets/images/vision-icon.svg" alt="Vision Icon" class="h-16 w-16 mx-auto md:mx-0 mb-4">
+                        <h2 class="text-4xl font-bold font-poppins text-charcoal dark:text-dark-text mb-4">Our Vision</h2>
+                        <p class="text-charcoal dark:text-dark-text">To be the leading catalyst for innovation and growth in Africa's digital economy, fostering a new generation of leaders who will shape the future of the continent.</p>
+                    </div>
+                </div>
+
+                <div class="mt-20">
+                    <div class="text-center mb-12 reveal-up">
+                        <h2 class="text-4xl font-bold font-poppins text-charcoal dark:text-dark-text">Our Core Values</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Value 1: Innovation -->
+                        <div class="text-center p-6 reveal-up">
+                            <img src="assets/images/innovation-icon.svg" alt="Innovation Icon" class="h-16 w-16 mx-auto mb-4">
+                            <h3 class="text-2xl font-bold font-poppins text-electric-blue mb-2">Innovation</h3>
+                            <p class="text-charcoal dark:text-dark-text">We constantly push the boundaries of creativity and technology.</p>
+                        </div>
+                        <!-- Value 2: Collaboration -->
+                        <div class="text-center p-6 reveal-up" data-wow-delay="0.1s">
+                            <img src="assets/images/collaboration-icon.svg" alt="Collaboration Icon" class="h-16 w-16 mx-auto mb-4">
+                            <h3 class="text-2xl font-bold font-poppins text-electric-blue mb-2">Collaboration</h3>
+                            <p class="text-charcoal dark:text-dark-text">We believe in the power of partnership and collective genius.</p>
+                        </div>
+                        <!-- Value 3: Empowerment -->
+                        <div class="text-center p-6 reveal-up" data-wow-delay="0.2s">
+                            <img src="assets/images/empowerment-icon.svg" alt="Empowerment Icon" class="h-16 w-16 mx-auto mb-4">
+                            <h3 class="text-2xl font-bold font-poppins text-electric-blue mb-2">Empowerment</h3>
+                            <p class="text-charcoal dark:text-dark-text">We equip our clients and students with the tools to succeed.</p>
+                        </div>
+                        <!-- Value 4: Authenticity -->
+                        <div class="text-center p-6 reveal-up" data-wow-delay="0.3s">
+                            <img src="assets/images/authenticity-icon.svg" alt="Authenticity Icon" class="h-16 w-16 mx-auto mb-4">
+                            <h3 class="text-2xl font-bold font-poppins text-electric-blue mb-2">Authenticity</h3>
+                            <p class="text-charcoal dark:text-dark-text">We celebrate and amplify the richness of African culture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="py-20 bg-cool-gray dark:bg-dark-bg" data-scroll-section>
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 reveal-up">
+                    <h2 class="text-4xl font-bold font-poppins text-charcoal dark:text-dark-text">Meet Our Team</h2>
+                    <p class="text-lg text-charcoal dark:text-dark-text max-w-2xl mx-auto mt-4">A passionate group of innovators, creators, and strategists driving the Novara Africa vision.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Team Member 1 -->
+                    <div class="group relative text-center reveal-up">
+                        <img src="assets/images/team-1.jpg" alt="Team Member 1" class="rounded-lg shadow-lg w-full h-auto">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg">
+                            <div class="text-white">
+                                <h3 class="text-2xl font-bold font-poppins">Jelani Adebayo</h3>
+                                <p class="font-light">Founder & CEO</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Team Member 2 -->
+                    <div class="group relative text-center reveal-up" data-wow-delay="0.1s">
+                        <img src="assets/images/team-2.jpg" alt="Team Member 2" class="rounded-lg shadow-lg w-full h-auto">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg">
+                            <div class="text-white">
+                                <h3 class="text-2xl font-bold font-poppins">Chidinma Nwosu</h3>
+                                <p class="font-light">Head of Design</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Team Member 3 -->
+                    <div class="group relative text-center reveal-up" data-wow-delay="0.2s">
+                        <img src="assets/images/team-3.jpg" alt="Team Member 3" class="rounded-lg shadow-lg w-full h-auto">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg">
+                            <div class="text-white">
+                                <h3 class="text-2xl font-bold font-poppins">Kwame Osei</h3>
+                                <p class="font-light">Lead Developer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Team Member 4 -->
+                    <div class="group relative text-center reveal-up" data-wow-delay="0.3s">
+                        <img src="assets/images/team-4.jpg" alt="Team Member 4" class="rounded-lg shadow-lg w-full h-auto">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg">
+                            <div class="text-white">
+                                <h3 class="text-2xl font-bold font-poppins">Aisha Ibrahim</h3>
+                                <p class="font-light">Academy Director</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+</body>
+</html>

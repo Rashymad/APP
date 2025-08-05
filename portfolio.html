@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse the portfolio of Novara Africa and see the iconic brands and products we've helped create for our clients.">
+    <meta name="keywords" content="portfolio, our work, case studies, branding projects, web development projects">
+    <title>Portfolio - Novara Africa</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-cool-gray font-inter text-charcoal dark:bg-dark-bg dark:text-dark-text" data-scroll-container x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))">
+    <header x-data="{ open: false, servicesOpen: false, scrolled: false }"
+            @scroll.window="scrolled = (window.pageYOffset > 50) ? true : false"
+            class="z-50 transition-colors duration-300"
+            :class="{ 'bg-white dark:bg-dark-card shadow-md': scrolled, 'bg-transparent': !scrolled }">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-electric-blue font-poppins">
+                <a href="index.html">NOVARA</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Home</a>
+                <a href="about.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">About</a>
+                <div class="relative" @mouseenter="servicesOpen = true" @mouseleave="servicesOpen = false">
+                    <button class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors flex items-center">
+                        Services
+                        <svg class="w-4 h-4 ml-1 transform transition-transform duration-200" :class="{'rotate-180': servicesOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div x-show="servicesOpen"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 transform -translate-y-2"
+                         x-transition:enter-end="opacity-100 transform translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 transform translate-y-0"
+                         x-transition:leave-end="opacity-0 transform -translate-y-2"
+                         class="absolute mt-2 w-48 bg-white dark:bg-dark-card rounded-md shadow-lg py-2 z-20">
+                        <a href="services.html#branding" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Branding</a>
+                        <a href="services.html#web-dev" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Web/App Development</a>
+                        <a href="services.html#biz-support" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Business Support</a>
+                        <a href="academy.html" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Novara Academy</a>
+                    </div>
+                </div>
+                <a href="portfolio.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Portfolio</a>
+                <a href="contact.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center">
+                <a href="contact.html" class="hidden md:block bg-bright-coral text-white font-montserrat uppercase px-6 py-2 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cta-glow">
+                    Start Your Project
+                </a>
+                <!-- Dark Mode Toggle -->
+                <button @click="darkMode = !darkMode" class="ml-4" aria-label="Toggle dark mode">
+                    <svg x-show="!darkMode" class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg x-show="darkMode" class="w-6 h-6 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+            <div class="md:hidden">
+                <button @click="open = !open" aria-label="Open menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div x-show="open" class="md:hidden bg-white dark:bg-dark-card"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0">
+            <a href="index.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Home</a>
+            <a href="about.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">About</a>
+            <a href="services.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Services</a>
+            <a href="portfolio.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Portfolio</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Contact</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm bg-bright-coral text-white text-center font-montserrat uppercase rounded-full m-4 cta-glow">Start Your Project</a>
+        </div>
+    </header>
+    <main>
+        <!-- Portfolio Hero -->
+        <section id="portfolio-hero" class="relative bg-charcoal py-20 text-white" data-scroll-section>
+            <div class="absolute inset-0 bg-black opacity-25" style="background-image: url('assets/images/hero-pattern.png'); background-size: cover; background-position: center; mix-blend-mode: multiply;"></div>
+            <div class="container mx-auto px-6 text-center relative z-10" data-scroll data-scroll-speed="2">
+                <h1 class="text-5xl md:text-7xl font-bold font-poppins mb-4 reveal-up">Our Portfolio</h1>
+                <p class="text-lg md:text-xl font-light max-w-3xl mx-auto reveal-up">A selection of projects that showcase our passion for creativity and innovation.</p>
+            </div>
+        </section>
+
+        <!-- Portfolio Grid -->
+        <section id="portfolio-grid" class="py-20 bg-white dark:bg-dark-bg" data-scroll-section>
+            <div class="container mx-auto px-6">
+                <!-- Filter buttons -->
+                <div class="flex justify-center space-x-4 mb-12 reveal-up">
+                    <button class="filter-button bg-electric-blue text-white font-montserrat uppercase px-6 py-2 rounded-full" data-filter="*">All</button>
+                    <button class="filter-button bg-gray-200 text-charcoal dark:text-dark-text dark:bg-gray-700 font-montserrat uppercase px-6 py-2 rounded-full" data-filter=".web">Web/App</button>
+                    <button class="filter-button bg-gray-200 text-charcoal dark:text-dark-text dark:bg-gray-700 font-montserrat uppercase px-6 py-2 rounded-full" data-filter=".branding">Branding</button>
+                </div>
+
+                <!-- Masonry grid -->
+                <div class="grid" style="position: relative; height: 895.312px;">
+                    <div class="grid-sizer w-full sm:w-1/2 md:w-1/3"></div>
+
+                    <div class="grid-item w-full sm:w-1/2 md:w-1/3 p-4 web reveal-up">
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg">
+                            <img src="assets/images/portfolio-1.jpg" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="text-white text-center p-4">
+                                    <h3 class="text-2xl font-bold font-poppins">Project Alpha</h3>
+                                    <p>Web Development</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-item w-full sm:w-1/2 md:w-1/3 p-4 branding reveal-up">
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg">
+                            <img src="assets/images/portfolio-2.jpg" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="text-white text-center p-4">
+                                    <h3 class="text-2xl font-bold font-poppins">Brand Beta</h3>
+                                    <p>Branding</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-item w-full sm:w-1/2 md:w-1/3 p-4 web reveal-up">
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg">
+                            <img src="assets/images/portfolio-3.jpg" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="text-white text-center p-4">
+                                    <h3 class="text-2xl font-bold font-poppins">Project Gamma</h3>
+                                    <p>Web Development</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-item w-full sm:w-1/2 md:w-1/3 p-4 branding reveal-up">
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg">
+                            <img src="assets/images/portfolio-4.jpg" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="text-white text-center p-4">
+                                    <h3 class="text-2xl font-bold font-poppins">Brand Delta</h3>
+                                    <p>Branding</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-item w-full sm:w-1/2 md:w-1/3 p-4 web reveal-up">
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg">
+                            <img src="assets/images/portfolio-5.jpg" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="text-white text-center p-4">
+                                    <h3 class="text-2xl font-bold font-poppins">Project Epsilon</h3>
+                                    <p>Web Development</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid-item w-full sm:w-1/2 md:w-1/3 p-4 branding reveal-up">
+                        <div class="group relative overflow-hidden rounded-lg shadow-lg">
+                            <img src="assets/images/portfolio-6.jpg" class="w-full h-auto transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <div class="text-white text-center p-4">
+                                    <h3 class="text-2xl font-bold font-poppins">Brand Zeta</h3>
+                                    <p>Branding</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+</body>
+</html>

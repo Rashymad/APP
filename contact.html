@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Get in touch with Novara Africa. We'd love to hear from you. Whether you have a project in mind or just want to say hello, feel free to reach out.">
+    <meta name="keywords" content="contact us, get in touch, contact information, project inquiry">
+    <title>Contact Us - Novara Africa</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-cool-gray font-inter text-charcoal dark:bg-dark-bg dark:text-dark-text" data-scroll-container x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))">
+    <header x-data="{ open: false, servicesOpen: false, scrolled: false }"
+            @scroll.window="scrolled = (window.pageYOffset > 50) ? true : false"
+            class="z-50 transition-colors duration-300"
+            :class="{ 'bg-white dark:bg-dark-card shadow-md': scrolled, 'bg-transparent': !scrolled }">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-electric-blue font-poppins">
+                <a href="index.html">NOVARA</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Home</a>
+                <a href="about.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">About</a>
+                <div class="relative" @mouseenter="servicesOpen = true" @mouseleave="servicesOpen = false">
+                    <button class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors flex items-center">
+                        Services
+                        <svg class="w-4 h-4 ml-1 transform transition-transform duration-200" :class="{'rotate-180': servicesOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div x-show="servicesOpen"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 transform -translate-y-2"
+                         x-transition:enter-end="opacity-100 transform translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 transform translate-y-0"
+                         x-transition:leave-end="opacity-0 transform -translate-y-2"
+                         class="absolute mt-2 w-48 bg-white dark:bg-dark-card rounded-md shadow-lg py-2 z-20">
+                        <a href="services.html#branding" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Branding</a>
+                        <a href="services.html#web-dev" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Web/App Development</a>
+                        <a href="services.html#biz-support" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Business Support</a>
+                        <a href="academy.html" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Novara Academy</a>
+                    </div>
+                </div>
+                <a href="portfolio.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Portfolio</a>
+                <a href="contact.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center">
+                <a href="contact.html" class="hidden md:block bg-bright-coral text-white font-montserrat uppercase px-6 py-2 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cta-glow">
+                    Start Your Project
+                </a>
+                <!-- Dark Mode Toggle -->
+                <button @click="darkMode = !darkMode" class="ml-4" aria-label="Toggle dark mode">
+                    <svg x-show="!darkMode" class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg x-show="darkMode" class="w-6 h-6 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+            <div class="md:hidden">
+                <button @click="open = !open" aria-label="Open menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div x-show="open" class="md:hidden bg-white dark:bg-dark-card"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0">
+            <a href="index.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Home</a>
+            <a href="about.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">About</a>
+            <a href="services.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Services</a>
+            <a href="portfolio.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Portfolio</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Contact</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm bg-bright-coral text-white text-center font-montserrat uppercase rounded-full m-4 cta-glow">Start Your Project</a>
+        </div>
+    </header>
+    <main>
+        <!-- Contact Hero -->
+        <section id="contact-hero" class="relative bg-vibrant-purple py-20 text-white" data-scroll-section>
+            <div class="absolute inset-0 bg-black opacity-25" style="background-image: url('assets/images/hero-pattern.png'); background-size: cover; background-position: center; mix-blend-mode: multiply;"></div>
+            <div class="container mx-auto px-6 text-center relative z-10" data-scroll data-scroll-speed="2">
+                <h1 class="text-5xl md:text-7xl font-bold font-poppins mb-4 reveal-up">Get In Touch</h1>
+                <p class="text-lg md:text-xl font-light max-w-3xl mx-auto reveal-up">We'd love to hear from you. Whether you have a project in mind or just want to say hello, feel free to reach out.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-form" class="py-20 bg-white dark:bg-dark-bg" data-scroll-section>
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                    <!-- Contact Form -->
+                    <div class="reveal-up">
+                        <h2 class="text-3xl font-bold font-poppins text-charcoal dark:text-dark-text mb-8">Send us a message</h2>
+                        <form>
+                            <div class="mb-4">
+                                <label for="name" class="block text-charcoal dark:text-dark-text font-bold mb-2">Name</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-electric-blue bg-white dark:bg-dark-card" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-charcoal dark:text-dark-text font-bold mb-2">Email</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-electric-blue bg-white dark:bg-dark-card" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="block text-charcoal dark:text-dark-text font-bold mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg focus:outline-none focus:border-electric-blue bg-white dark:bg-dark-card" required></textarea>
+                            </div>
+                            <button type="submit" class="bg-bright-coral text-white font-montserrat uppercase px-8 py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cta-glow">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info & Map -->
+                    <div class="reveal-up">
+                        <h2 class="text-3xl font-bold font-poppins text-charcoal dark:text-dark-text mb-8">Contact Information</h2>
+                        <p class="text-charcoal dark:text-dark-text mb-4"><strong>Address:</strong> 123 Tech Avenue, Lagos, Nigeria</p>
+                        <p class="text-charcoal dark:text-dark-text mb-4"><strong>Email:</strong> hello@novaraafrica.com</p>
+                        <p class="text-charcoal dark:text-dark-text mb-8"><strong>Phone:</strong> +234 123 456 7890</p>
+
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold font-poppins text-charcoal dark:text-dark-text mb-4">Follow Us</h3>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-electric-blue hover:text-vibrant-purple transition-colors duration-300"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                                <a href="#" class="text-electric-blue hover:text-vibrant-purple transition-colors duration-300"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
+                                <a href="#" class="text-electric-blue hover:text-vibrant-purple transition-colors duration-300"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12.001c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12.001C22 6.477 17.523 2 12 2z" clip-rule="evenodd" /></svg></a>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-64">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.740882116235!2d3.379205614770335!3d6.52156699522699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2ae6abde69%3A0x8c4475ab34d3f3f!2sLagos%2C%20Nigeria!5e0!3m2!1sen!2sus!4v1620831932303!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="dark:grayscale"></iframe>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16 reveal-up">
+                    <img src="assets/images/office-1.jpg" alt="Office Interior 1" class="rounded-lg shadow-lg">
+                    <img src="assets/images/office-2.jpg" alt="Office Interior 2" class="rounded-lg shadow-lg">
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+</body>
+</html>

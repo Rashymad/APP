@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" :class="{'dark': darkMode}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the wide range of services offered by Novara Africa, including branding, web/app development, and business support.">
+    <meta name="keywords" content="services, branding, web development, app development, business support">
+    <title>Services - Novara Africa</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-cool-gray font-inter text-charcoal dark:bg-dark-bg dark:text-dark-text" data-scroll-container x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" x-init="$watch('darkMode', val => localStorage.setItem('darkMode', val))">
+    <header x-data="{ open: false, servicesOpen: false, scrolled: false }"
+            @scroll.window="scrolled = (window.pageYOffset > 50) ? true : false"
+            class="z-50 transition-colors duration-300"
+            :class="{ 'bg-white dark:bg-dark-card shadow-md': scrolled, 'bg-transparent': !scrolled }">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-electric-blue font-poppins">
+                <a href="index.html">NOVARA</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Home</a>
+                <a href="about.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">About</a>
+                <div class="relative" @mouseenter="servicesOpen = true" @mouseleave="servicesOpen = false">
+                    <button class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors flex items-center">
+                        Services
+                        <svg class="w-4 h-4 ml-1 transform transition-transform duration-200" :class="{'rotate-180': servicesOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div x-show="servicesOpen"
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 transform -translate-y-2"
+                         x-transition:enter-end="opacity-100 transform translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 transform translate-y-0"
+                         x-transition:leave-end="opacity-0 transform -translate-y-2"
+                         class="absolute mt-2 w-48 bg-white dark:bg-dark-card rounded-md shadow-lg py-2 z-20">
+                        <a href="services.html#branding" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Branding</a>
+                        <a href="services.html#web-dev" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Web/App Development</a>
+                        <a href="services.html#biz-support" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Business Support</a>
+                        <a href="academy.html" class="block px-4 py-2 text-charcoal dark:text-dark-text hover:bg-cool-gray dark:hover:bg-gray-700">Novara Academy</a>
+                    </div>
+                </div>
+                <a href="portfolio.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Portfolio</a>
+                <a href="contact.html" class="text-charcoal dark:text-dark-text hover:text-electric-blue transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center">
+                <a href="contact.html" class="hidden md:block bg-bright-coral text-white font-montserrat uppercase px-6 py-2 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cta-glow">
+                    Start Your Project
+                </a>
+                <!-- Dark Mode Toggle -->
+                <button @click="darkMode = !darkMode" class="ml-4" aria-label="Toggle dark mode">
+                    <svg x-show="!darkMode" class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg x-show="darkMode" class="w-6 h-6 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                </button>
+            </div>
+            <div class="md:hidden">
+                <button @click="open = !open" aria-label="Open menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div x-show="open" class="md:hidden bg-white dark:bg-dark-card"
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0">
+            <a href="index.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Home</a>
+            <a href="about.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">About</a>
+            <a href="services.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Services</a>
+            <a href="portfolio.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Portfolio</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm hover:bg-cool-gray dark:hover:bg-gray-700">Contact</a>
+            <a href="contact.html" class="block py-2 px-4 text-sm bg-bright-coral text-white text-center font-montserrat uppercase rounded-full m-4 cta-glow">Start Your Project</a>
+        </div>
+    </header>
+    <main>
+        <!-- Services Hero -->
+        <section id="services-hero" class="relative bg-electric-blue py-20 text-white" data-scroll-section>
+            <div class="absolute inset-0 bg-black opacity-25" style="background-image: url('assets/images/hero-pattern.png'); background-size: cover; background-position: center; mix-blend-mode: multiply;"></div>
+            <div class="container mx-auto px-6 text-center relative z-10" data-scroll data-scroll-speed="2">
+                <h1 class="text-5xl md:text-7xl font-bold font-poppins mb-4 reveal-up">Our Services</h1>
+                <p class="text-lg md:text-xl font-light max-w-3xl mx-auto reveal-up">From brand strategy to digital execution, we provide the fuel for your business's growth.</p>
+            </div>
+        </section>
+
+        <!-- Services Grid Section -->
+        <section id="services-grid" class="py-20 bg-white dark:bg-dark-bg" data-scroll-section>
+            <div class="container mx-auto px-6">
+                <!-- Service 1: Branding -->
+                <div id="branding" class="flex flex-col md:flex-row items-center mb-20 reveal-up">
+                    <div class="md:w-1/2">
+                        <img src="assets/images/branding-service.jpg" alt="Branding" class="rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 mt-8 md:mt-0">
+                        <h2 class="text-4xl font-bold font-poppins text-charcoal dark:text-dark-text mb-4">Branding</h2>
+                        <p class="text-charcoal dark:text-dark-text mb-6">We help you build a brand that is not only beautiful but also memorable and effective. Our branding services include brand strategy, identity design, and messaging. We work with you to create a brand that tells your story and connects with your audience on an emotional level.</p>
+                        <a href="contact.html" class="bg-bright-coral text-white font-montserrat uppercase px-8 py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cta-glow">
+                            Get a Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Web/App Development -->
+                <div id="web-dev" class="flex flex-col md:flex-row-reverse items-center mb-20 reveal-up">
+                    <div class="md:w-1/2">
+                        <img src="assets/images/web-dev-service.jpg" alt="Web/App Development" class="rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2 md:pr-12 mt-8 md:mt-0">
+                        <h2 class="text-4xl font-bold font-poppins text-charcoal dark:text-dark-text mb-4">Web/App Development</h2>
+                        <p class="text-charcoal dark:text-dark-text mb-6">We design and develop high-performance websites and mobile applications that are fast, secure, and scalable. Our team of expert developers uses the latest technologies to build digital products that drive results. From e-commerce platforms to custom web applications, we've got you covered.</p>
+                        <a href="contact.html" class="bg-bright-coral text-white font-montserrat uppercase px-8 py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cta-glow">
+                            Get a Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Business Support -->
+                <div id="biz-support" class="flex flex-col md:flex-row items-center mb-20 reveal-up">
+                    <div class="md:w-1/2">
+                        <img src="assets/images/biz-support-service.jpg" alt="Business Support" class="rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2 md:pl-12 mt-8 md:mt-0">
+                        <h2 class="text-4xl font-bold font-poppins text-charcoal dark:text-dark-text mb-4">Business Support</h2>
+                        <p class="text-charcoal dark:text-dark-text mb-6">Our business support services are designed to help you navigate the challenges of entrepreneurship. We offer strategic planning, financial modeling, and operational support to help you build a sustainable and profitable business. Let us be your trusted partner on your entrepreneurial journey.</p>
+                        <a href="contact.html" class="bg-bright-coral text-white font-montserrat uppercase px-8 py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 cta-glow">
+                            Get a Quote
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4: Novara Academy -->
+                <div id="academy-promo" class="flex flex-col md:flex-row-reverse items-center reveal-up">
+                    <div class="md:w-1/2">
+                        <img src="assets/images/academy-service.jpg" alt="Novara Academy" class="rounded-lg shadow-lg">
+                    </div>
+                    <div class="md:w-1/2 md:pr-12 mt-8 md:mt-0">
+                        <h2 class="text-4xl font-bold font-poppins text-charcoal dark:text-dark-text mb-4">Novara Academy</h2>
+                        <p class="text-charcoal dark:text-dark-text mb-6">The Novara Academy is our commitment to empowering the next generation of African talent. We offer a range of courses in digital skills, from web development to graphic design, taught by industry experts. Join us and take the next step in your career.</p>
+                        <a href="academy.html" class="bg-vibrant-purple text-white font-montserrat uppercase px-8 py-3 rounded-full hover:bg-opacity-90 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                            Explore Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+</body>
+</html>
